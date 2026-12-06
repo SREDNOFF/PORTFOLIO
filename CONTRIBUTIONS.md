@@ -1,6 +1,6 @@
-# Verified contribution register
+# Open-source contributions
 
-Statuses are mutually exclusive display labels. Released changes are also merged. Approved changes have not necessarily shipped.
+A complete index of my public upstream work, with links to pull requests, releases and maintainer attribution. Released changes are also merged; approved changes are still awaiting merge.
 
 | Priority | Contribution | Status | Release / attribution |
 |---:|---|---|---|

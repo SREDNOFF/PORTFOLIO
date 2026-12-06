@@ -8,7 +8,7 @@
 
 </div>
 
-I work across AI integrations, developer tooling, SDK correctness and infrastructure reliability. My public engineering work is documented through upstream pull requests, regression tests, maintainer decisions and release notes.
+I work across AI integrations, developer tooling, SDK correctness and infrastructure reliability. Explore my public engineering work through the actual upstream pull requests, tests and release notes.
 
 ## Engineering portfolio
 
@@ -33,7 +33,7 @@ I work across AI integrations, developer tooling, SDK correctness and infrastruc
 - **Reliability:** retries, backpressure, fault isolation and regression testing.
 - **SDKs and tooling:** TypeScript / Node.js, Python, Go, Rust and Kotlin.
 
-AI-assisted engineering is disclosed in the [portfolio verification policy](https://github.com/SREDNOFF/PORTFOLIO#verification-and-ai-assisted-engineering) and original PRs. Contributions are not claims of employment or affiliation with upstream organizations.
+I use AI to investigate unfamiliar codebases, develop fixes and build regression tests. See [how I work](https://github.com/SREDNOFF/PORTFOLIO#how-i-work) and the original PRs for details.
 
 ## Contact
 

@@ -1,29 +1,29 @@
-[![Ivan Srednev — Forward Deployed AI Engineer](assets/hero.svg)](https://github.com/SREDNOFF)
+[![Ivan Srednev — Engineering portfolio](assets/hero.svg)](https://github.com/SREDNOFF)
 
-# Engineering portfolio
+# Ivan Srednev | Engineering portfolio
 
-**Ivan Srednev · AI Solutions & Automation Architect**
+**Forward Deployed AI Engineer · AI Solutions & Automation Architect**
 
-A public, evidence-led record of external open-source engineering: AI observability, SDK correctness, resilient infrastructure and developer tooling.
+I work across AI integrations, SDKs and resilient infrastructure. This portfolio brings together my contributions to established open-source projects: real issues, implementation decisions, regression tests and upstream results.
 
-[GitHub profile](https://github.com/SREDNOFF) · [Website](https://srednoff.agency/en/) · [ivan@srednoff.agency](mailto:ivan@srednoff.agency)
+[GitHub](https://github.com/SREDNOFF) · [Website](https://srednoff.agency/en/) · [Email](mailto:ivan@srednoff.agency)
 
-[Case index](#engineering-case-index) · [Full PR register](CONTRIBUTIONS.md) · [Verification policy](#verification-and-ai-assisted-engineering)
+[Selected work](#selected-engineering-work) · [All cases](#engineering-case-index) · [Pull requests & releases](CONTRIBUTIONS.md)
 
-## Verified contribution evidence
+## Open-source contributions
 
-[![Live contribution metrics](assets/evidence.svg)](CONTRIBUTIONS.md)
+[![Contribution metrics: public upstream PRs, merges, releases and case studies](assets/evidence.svg)](CONTRIBUTIONS.md)
 
-**22 qualifying contributions · 20 directly merged · 15 release-confirmed · 1 approved · 1 credited through maintainer PR**
+**22 contributions · 20 merged directly · 15 included in releases**
 
-Release-confirmed contributions are included in the directly merged count. Approved and credited transfers are separate categories. [Inspect every source →](CONTRIBUTIONS.md)
+1 approved PR(s) and 1 contribution(s) integrated through a maintainer PR are tracked separately. Released changes are part of the merged total. [Explore the complete PR and release history →](CONTRIBUTIONS.md)
 
-## Featured engineering outcomes
+## Selected engineering work
 
-- **[MCP telemetry](cases/mcp-telemetry.md)** — Prevent asynchronous capture loss in short-lived runtimes and derive useful telemetry without requiring raw tool-response capture.
-- **[Cross-SDK correctness](cases/flag-evaluation.md)** — Align local flag evaluation with the server across five language ecosystems.
-- **[Resilient infrastructure](cases/filebeat-resilience.md)** — Introduce bounded retry scheduling and panic recovery in legacy identity synchronization.
-- **[Distributed-system reliability](cases/esdiag-backpressure.md)** — Retry rejected Elasticsearch bulk items without resending successful documents.
+- **[PostHog · MCP observability](cases/mcp-telemetry.md)** — Make telemetry flush reliably in short-lived runtimes and extract useful event properties without retaining raw tool responses.
+- **[PostHog · Cross-SDK correctness](cases/flag-evaluation.md)** — Align local feature-flag evaluation with server behavior across TypeScript, Python, Go, Rust and Kotlin.
+- **[Elastic · Filebeat resilience](cases/filebeat-resilience.md)** — Recover failed identity synchronization with bounded backoff and panic recovery across legacy providers.
+- **[Elastic · Elasticsearch backpressure](cases/esdiag-backpressure.md)** — Retry only rejected bulk items while preserving successful writes and accurate batch accounting.
 
 ## Engineering case index
 
@@ -43,11 +43,13 @@ Release-confirmed contributions are included in the directly merged count. Appro
 
 [Complete contribution register →](CONTRIBUTIONS.md)
 
-## Verification and AI-assisted engineering
+<a name="verification-and-ai-assisted-engineering"></a>
 
-Only public external contributions with verified merge, current maintainer approval, or explicit attribution in a merged maintainer PR are included. Released is a subset of directly merged and requires a specific upstream release reference. Approval is not shipment; merge is not a production deployment.
+## How I work
 
-AI tools assist with codebase exploration, implementation and test development. Public PRs retain their original attribution and disclosure. Review, CI, regression evidence and upstream acceptance—not code volume or model output—are the basis of this portfolio. Test results are reported by upstream contributors and have not been independently rerun for this portfolio. No customer adoption, employment, affiliation or business results are implied.
+I use AI as part of my engineering workflow — to explore unfamiliar codebases, investigate bugs, develop fixes and build regression tests. The focus is on understanding the problem, following upstream conventions and producing changes that hold up in review. Original PRs show the AI assistance and testing details.
 
-Case order is editorial, based on technical complexity and potential product impact. New eligible PRs enter the register automatically until curated. The counts and evidence register are regenerated daily by [GitHub Actions](https://github.com/SREDNOFF/PORTFOLIO/actions/workflows/refresh.yml).
+Every contribution here links to a public pull request. Merged changes, maintainer-approved work and contributions integrated by maintainers are tracked separately; a release label links to a specific upstream release. The case studies highlight the technical problem, the solution and the validation reported in the PR.
+
+This portfolio is updated daily through [GitHub Actions](https://github.com/SREDNOFF/PORTFOLIO/actions/workflows/refresh.yml). New contributions appear in the [full register](CONTRIBUTIONS.md) before being curated into case studies.
 

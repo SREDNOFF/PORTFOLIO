@@ -26,5 +26,27 @@ class MetricsTest(unittest.TestCase):
         self.assertIn('4 qualifying contributions, 2 directly merged, 1 release-confirmed, 3 curated engineering cases.', svg)
         self.assertNotIn('{qualifying}', svg)
 
+
+class PortfolioSnapshotTest(unittest.TestCase):
+    def test_generated_showcase_matches_checked_in_files(self):
+        import shutil
+        import tempfile
+        from unittest.mock import patch
+        import render as renderer
+
+        original = renderer.ROOT
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shutil.copytree(original / 'data', root / 'data')
+            (root / 'cases').mkdir()
+            with patch.object(renderer, 'ROOT', root):
+                renderer.render()
+            for path in ('README.md', 'CONTRIBUTIONS.md', 'assets/evidence.svg'):
+                self.assertEqual(
+                    (root / path).read_text(encoding='utf-8'),
+                    (original / path).read_text(encoding='utf-8'),
+                    f'{path} must match the renderer',
+                )
+
 if __name__ == '__main__':
     unittest.main()
