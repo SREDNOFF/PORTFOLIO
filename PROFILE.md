@@ -1,38 +1,41 @@
 <div align="center">
 
-# IVAN SREDNEV
+[![Ivan Srednev — Forward Deployed AI Engineer](https://raw.githubusercontent.com/SREDNOFF/PORTFOLIO/main/assets/hero.svg)](https://github.com/SREDNOFF/PORTFOLIO)
 
-**Forward Deployed AI Engineer · AI Solutions & Automation Architect**
+**AI Solutions & Automation Architect · Open-source contributor**
 
-Open-source engineering · AI observability · SDKs · resilient infrastructure
-
-[Website](https://srednoff.agency/en/) · [Work contact: ivan@srednoff.agency](mailto:ivan@srednoff.agency)
-
----
-
-# [ENGINEERING PORTFOLIO](https://github.com/SREDNOFF/PORTFOLIO)
-
-**Verified upstream contributions and technical case studies**
-
-[Explore the portfolio →](https://github.com/SREDNOFF/PORTFOLIO) · [Full PR register →](https://github.com/SREDNOFF/PORTFOLIO/blob/main/CONTRIBUTIONS.md)
+[Engineering portfolio](https://github.com/SREDNOFF/PORTFOLIO) &nbsp;·&nbsp; [Contribution evidence](https://github.com/SREDNOFF/PORTFOLIO/blob/main/CONTRIBUTIONS.md) &nbsp;·&nbsp; [Website](https://srednoff.agency/en/) &nbsp;·&nbsp; [Work email](mailto:ivan@srednoff.agency)
 
 </div>
 
-## Selected engineering work
+I work across AI integrations, developer tooling, SDK correctness and infrastructure reliability. My public engineering work is documented through upstream pull requests, regression tests, maintainer decisions and release notes.
 
-| Project | Engineering contribution |
-| --- | --- |
-| **PostHog** | [Cross-SDK feature flag correctness](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/flag-evaluation.md) · [MCP SDK telemetry and lifecycle](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/mcp-telemetry.md) |
-| **Elastic** | [Filebeat resilience](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/filebeat-resilience.md) · [Elasticsearch bulk export backpressure](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/esdiag-backpressure.md) |
-| **CoW Protocol** | [SDK rate-limit handling](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/cow-rate-limits.md) |
-| **Sentry** | [Release commit attribution](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/sentry-release-commits.md) |
+## Engineering portfolio
 
-**Technology:** TypeScript · Python · Go · Rust · Kotlin · Node.js · MCP · HTTP APIs
+[![Live verified contribution evidence — opens the full register](https://raw.githubusercontent.com/SREDNOFF/PORTFOLIO/main/assets/evidence.svg)](https://github.com/SREDNOFF/PORTFOLIO/blob/main/CONTRIBUTIONS.md)
 
-Every listed case links to public upstream evidence. AI-assisted engineering is disclosed in the portfolio and original PRs. Current approval, merge and release status is maintained in the linked register.
+<sub>Evidence is refreshed daily in the portfolio repository. Released PRs are a subset of directly merged PRs; approved and maintainer-transferred work is labeled separately.</sub>
 
-<div align="center">
+### Selected work
 
-[**View all engineering case studies →**](https://github.com/SREDNOFF/PORTFOLIO#selected-engineering-work)
+| Area | Engineering contribution | Evidence |
+| --- | --- | --- |
+| **AI / MCP** | Reliable telemetry in short-lived runtimes and result-derived event properties | [PostHog MCP SDK case](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/mcp-telemetry.md) · [#5842](https://github.com/PostHog/posthog-js/pull/5842) · [#5843](https://github.com/PostHog/posthog-js/pull/5843) |
+| **Cross-SDK correctness** | Consistent feature flag behavior across TypeScript, Python, Go, Rust and Kotlin | [PostHog SDK case](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/flag-evaluation.md) · [#5840](https://github.com/PostHog/posthog-js/pull/5840) |
+| **Infrastructure** | Recover from failed identity syncs and retry only rejected bulk items | [Elastic Filebeat](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/filebeat-resilience.md) · [Elastic esdiag](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/esdiag-backpressure.md) |
+| **API reliability / DX** | Bounded HTTP 429 retries and correct release commit ranges | [CoW Protocol](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/cow-rate-limits.md) · [Sentry](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/sentry-release-commits.md) |
 
-</div>
+[**Explore all engineering cases →**](https://github.com/SREDNOFF/PORTFOLIO#engineering-case-index)
+
+## Engineering focus
+
+- **Agentic systems:** AI integrations, MCP, API orchestration and observability.
+- **Reliability:** retries, backpressure, fault isolation and regression testing.
+- **SDKs and tooling:** TypeScript / Node.js, Python, Go, Rust and Kotlin.
+
+AI-assisted engineering is disclosed in the [portfolio verification policy](https://github.com/SREDNOFF/PORTFOLIO#verification-and-ai-assisted-engineering) and original PRs. Contributions are not claims of employment or affiliation with upstream organizations.
+
+## Contact
+
+**[ivan@srednoff.agency](mailto:ivan@srednoff.agency)** · [srednoff.agency](https://srednoff.agency/en/) · [@SREDNOFF](https://github.com/SREDNOFF)
+
