@@ -16,7 +16,7 @@ I work across AI integrations, SDKs and resilient infrastructure. This portfolio
 
 **22 contributions · 20 merged directly · 15 included in releases**
 
-1 approved PR(s) and 1 contribution(s) integrated through a maintainer PR are tracked separately. Released changes are part of the merged total. [Explore the complete PR and release history →](CONTRIBUTIONS.md)
+Also tracked: **1 approved · 1 integrated by a maintainer.** Released changes are part of the merged total. [Explore the complete PR and release history →](CONTRIBUTIONS.md)
 
 ## Selected engineering work
 

@@ -36,7 +36,7 @@ def render():
     assets = ROOT / 'assets'
     assets.mkdir(exist_ok=True)
     (assets / 'evidence.svg').write_text(metrics_svg(stats), encoding='utf-8')
-    readme = HEADER + f"## Open-source contributions\n\n[![Contribution metrics: public upstream PRs, merges, releases and case studies](assets/evidence.svg)](CONTRIBUTIONS.md)\n\n**{stats['qualifying']} contributions · {stats['merged']} merged directly · {stats['released']} included in releases**\n\n{stats['approved']} approved PR(s) and {stats['credited']} contribution(s) integrated through a maintainer PR are tracked separately. Released changes are part of the merged total. [Explore the complete PR and release history →](CONTRIBUTIONS.md)\n\n## Selected engineering work\n\n"
+    readme = HEADER + f"## Open-source contributions\n\n[![Contribution metrics: public upstream PRs, merges, releases and case studies](assets/evidence.svg)](CONTRIBUTIONS.md)\n\n**{stats['qualifying']} contributions · {stats['merged']} merged directly · {stats['released']} included in releases**\n\nAlso tracked: **{stats['approved']} approved · {stats['credited']} integrated by a maintainer.** Released changes are part of the merged total. [Explore the complete PR and release history →](CONTRIBUTIONS.md)\n\n## Selected engineering work\n\n"
     active_slugs = {c['slug'] for c in cases if any(r.get('case') == c['slug'] for r in rows)}
     readme += '\n'.join(f"- **[{title}](cases/{slug}.md)** — {outcome}" for slug, title, outcome in HIGHLIGHTS if slug in active_slugs)
     readme += "\n\n## Engineering case index\n\n| Priority | Case | Stack | PRs |\n|---:|---|---|---:|\n"
