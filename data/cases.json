@@ -1,0 +1,144 @@
+[
+  {
+    "rank": 1,
+    "slug": "flag-evaluation",
+    "title": "Cross-SDK feature flag correctness",
+    "organization": "PostHog",
+    "stack": "TypeScript, Python, Go, Rust, Kotlin",
+    "problem": "Local evaluators could disagree with the remote flags service when metadata filters were interpreted as caller properties, enrollment was ignored, or groups were reordered.",
+    "solution": "Implemented spec-aligned unsupported-filter handling in five SDKs; early-access enrollment in four SDKs; ordered conditions and early-exit semantics in the JVM SDK. Unknown metadata becomes inconclusive instead of producing an incorrect local decision. Missing enrollment falls back to the server.",
+    "validation": "Regression tests exercise unsupported filters, cohorts, negation, dependencies, enrollment and rollout ordering. The Rust metadata PR reports 473 passing library tests after maintainer review; JVM enrollment reports 1,337 passing client tests and a known baseline server snapshot failure. See individual PRs for platform-specific caveats.",
+    "issues": [
+      "https://github.com/PostHog/posthog/issues/137503",
+      "https://github.com/PostHog/posthog/issues/138580"
+    ]
+  },
+  {
+    "rank": 2,
+    "slug": "filebeat-resilience",
+    "title": "Filebeat entity analytics resilience",
+    "organization": "Elastic",
+    "stack": "Go, concurrency, observability",
+    "problem": "Failed full syncs in four legacy identity providers waited until the next full-sync interval; panics stopped inputs and successful incremental updates could erase degraded status.",
+    "solution": "Extracted a shared sync loop, added bounded exponential backoff and panic recovery, and preserved degraded status until a successful full sync.",
+    "validation": "PR reports race-enabled tests and stress runs: 1,035 legacy retry test executions and 3,560 shared sync-loop test executions without failure. Integration-tag tests were not run.",
+    "issues": [
+      "https://github.com/elastic/beats/issues/54495"
+    ]
+  },
+  {
+    "rank": 3,
+    "slug": "mcp-telemetry",
+    "title": "MCP SDK telemetry and lifecycle",
+    "organization": "PostHog",
+    "stack": "TypeScript, Node.js, MCP",
+    "problem": "Short-lived MCP runtimes could shut down before asynchronous analytics reached the client queue. Disabling response payload capture also removed useful result-level signals.",
+    "solution": "Added an explicit analytics flush that waits for pending captures, and a resultProperties hook that derives event properties independently of raw response capture.",
+    "validation": "Both upstream PRs document the implementation and regression testing; see linked PRs for exact test scope. No claim is made about customer deployment.",
+    "issues": [
+      "https://github.com/PostHog/posthog-js/issues/5659",
+      "https://github.com/PostHog/posthog-js/issues/5661"
+    ]
+  },
+  {
+    "rank": 4,
+    "slug": "esdiag-backpressure",
+    "title": "Elasticsearch bulk export backpressure",
+    "organization": "Elastic",
+    "stack": "Rust, HTTP, distributed systems",
+    "problem": "HTTP 200 bulk responses could contain per-document 429 failures; the exporter treated those as permanent failures and dropped documents.",
+    "solution": "Retry only rejected items in original order with existing backoff. Preserve successful-document counts across resend failures and avoid double-counting batches.",
+    "validation": "PR reports all 22 exporter tests passing, including partial success, retry exhaustion and fatal resend failures. Four broader Windows failures also occurred on unchanged main.",
+    "issues": [
+      "https://github.com/elastic/esdiag/issues/463"
+    ]
+  },
+  {
+    "rank": 5,
+    "slug": "cow-rate-limits",
+    "title": "CoW SDK rate-limit handling",
+    "organization": "CoW Protocol",
+    "stack": "TypeScript, HTTP APIs",
+    "problem": "Order-book requests ignored Retry-After and could retry persistent rate limiting ten times on a deterministic schedule.",
+    "solution": "Parse delay-seconds and HTTP-date Retry-After, cap 429 retries at two, use jitter for missing or invalid headers and fail rather than retry early when the requested delay exceeds the supported bound.",
+    "validation": "The PR documents timing behavior and regression validation. The change bounds retry amplification; no production traffic measurements are claimed.",
+    "issues": []
+  },
+  {
+    "rank": 6,
+    "slug": "sentry-release-commits",
+    "title": "Release commit attribution",
+    "organization": "Sentry",
+    "stack": "TypeScript, Git CLI",
+    "problem": "Without a matching repository integration, consecutive releases could reuse an overlapping fixed-depth set of commits.",
+    "solution": "Resolve the previous release commit and use its range to HEAD when it is an ancestor. Preserve a warned fallback for unavailable history or rewritten branches.",
+    "validation": "PR documents coverage for fallback paths, ancestry checks and shallow history behavior.",
+    "issues": [
+      "https://github.com/getsentry/toolkit/issues/2472"
+    ]
+  },
+  {
+    "rank": 7,
+    "slug": "elastic-package-testing",
+    "title": "Reproducible Elastic package tests",
+    "organization": "Elastic",
+    "stack": "Go, Docker",
+    "problem": "Script tests could use a different stack profile or Docker daemon than the runner.",
+    "solution": "Pass the resolved profile and the supported Docker client environment variables into the script environment.",
+    "validation": "Both PRs report real script-runner regression tests. Integration tests were not run for the profile fix.",
+    "issues": [
+      "https://github.com/elastic/elastic-package/issues/4240",
+      "https://github.com/elastic/elastic-package/issues/4249"
+    ]
+  },
+  {
+    "rank": 8,
+    "slug": "browser-error-handlers",
+    "title": "Browser error-handler interoperability",
+    "organization": "PostHog",
+    "stack": "TypeScript, Browser SDK",
+    "problem": "Stopping or restarting exception autocapture could remove error handlers installed by other tools after the SDK initialized.",
+    "solution": "Remove the SDK-owned layer where possible and leave external wrappers intact; stopped capture becomes inert when a wrapper cannot be safely removed.",
+    "validation": "Upstream release notes confirm preservation of window and console handlers.",
+    "issues": [
+      "https://github.com/PostHog/posthog-js/issues/5837"
+    ]
+  },
+  {
+    "rank": 9,
+    "slug": "perfmon",
+    "title": "Windows Perfmon instance accounting",
+    "organization": "Elastic",
+    "stack": "Go, Windows PDH",
+    "problem": "Single wildcard instances could disappear from worker-process metrics; counter iteration order could overwrite a correct count.",
+    "solution": "Distinguish wildcard queries and retain the maximum count for the namespace, preserving non-wildcard behavior.",
+    "validation": "PR reports a single-instance regression test; upstream review status is tracked separately. Approval does not mean release.",
+    "issues": []
+  },
+  {
+    "rank": 10,
+    "slug": "survey-accessibility",
+    "title": "Accessible survey controls",
+    "organization": "PostHog",
+    "stack": "TypeScript, React, accessibility",
+    "problem": "A hard-coded English accessible label replaced the configured or translated visible text.",
+    "solution": "Use visible button text as its accessible name and update automated selectors.",
+    "validation": "PR documents a German-language regression test; upstream release notes confirm the change.",
+    "issues": [
+      "https://github.com/PostHog/posthog/issues/138783"
+    ]
+  },
+  {
+    "rank": 11,
+    "slug": "toolbar-project-switch",
+    "title": "Toolbar project-switch correctness",
+    "organization": "PostHog",
+    "stack": "TypeScript, Chrome extension",
+    "problem": "A successful project switch could display an error because an HTTP 200 response with HTML did not establish the active project.",
+    "solution": "Verify the active project through the current-user endpoint and retain the error when switching actually fails.",
+    "validation": "The merged maintainer PR explicitly credits the original contribution and documents mock-host screenshots and regression tests. The real PostHog Cloud side panel was not tested.",
+    "issues": [
+      "https://github.com/PostHog/posthog/issues/137142"
+    ]
+  }
+]

@@ -1,0 +1,257 @@
+[
+  {
+    "repo": "PostHog/posthog-js",
+    "number": 5840,
+    "summary": "Unsupported metadata filters — Node.js",
+    "case": "flag-evaluation",
+    "rank": 1,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-js/pull/5840",
+    "release": {
+      "tag": "posthog-node@6.1.1",
+      "url": "https://github.com/PostHog/posthog-js/releases/tag/posthog-node%406.1.1"
+    }
+  },
+  {
+    "repo": "PostHog/posthog-python",
+    "number": 1288,
+    "summary": "Unsupported metadata filters — Python",
+    "case": "flag-evaluation",
+    "rank": 1,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-python/pull/1288",
+    "release": {
+      "tag": "posthog-v8.2.8",
+      "url": "https://github.com/PostHog/posthog-python/releases/tag/posthog-v8.2.8"
+    }
+  },
+  {
+    "repo": "PostHog/posthog-go",
+    "number": 465,
+    "summary": "Unsupported metadata filters — Go",
+    "case": "flag-evaluation",
+    "rank": 1,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-go/pull/465",
+    "release": {
+      "tag": "v2.3.1",
+      "url": "https://github.com/PostHog/posthog-go/releases/tag/v2.3.1"
+    }
+  },
+  {
+    "repo": "PostHog/posthog-rs",
+    "number": 397,
+    "summary": "Unsupported metadata filters — Rust",
+    "case": "flag-evaluation",
+    "rank": 1,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-rs/pull/397",
+    "release": {
+      "tag": "posthog-v1.7.1",
+      "url": "https://github.com/PostHog/posthog-rs/releases/tag/posthog-v1.7.1"
+    }
+  },
+  {
+    "repo": "PostHog/posthog-android",
+    "number": 998,
+    "summary": "Unsupported metadata filters — JVM",
+    "case": "flag-evaluation",
+    "rank": 1,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-android/pull/998",
+    "release": {
+      "tag": "server-v2.27.1",
+      "url": "https://github.com/PostHog/posthog-android/releases/tag/server-v2.27.1"
+    }
+  },
+  {
+    "repo": "PostHog/posthog-js",
+    "number": 5841,
+    "summary": "Early-access enrollment — Node.js",
+    "case": "flag-evaluation",
+    "rank": 1,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-js/pull/5841",
+    "release": {
+      "tag": "posthog-node@6.1.0",
+      "url": "https://github.com/PostHog/posthog-js/releases/tag/posthog-node%406.1.0"
+    }
+  },
+  {
+    "repo": "PostHog/posthog-go",
+    "number": 464,
+    "summary": "Early-access enrollment — Go",
+    "case": "flag-evaluation",
+    "rank": 1,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-go/pull/464",
+    "release": {
+      "tag": "v2.3.0",
+      "url": "https://github.com/PostHog/posthog-go/releases/tag/v2.3.0"
+    }
+  },
+  {
+    "repo": "PostHog/posthog-rs",
+    "number": 396,
+    "summary": "Early-access enrollment — Rust",
+    "case": "flag-evaluation",
+    "rank": 1,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-rs/pull/396",
+    "release": {
+      "tag": "posthog-v1.5.0",
+      "url": "https://github.com/PostHog/posthog-rs/releases/tag/posthog-v1.5.0"
+    }
+  },
+  {
+    "repo": "PostHog/posthog-android",
+    "number": 997,
+    "summary": "Early-access enrollment — JVM",
+    "case": "flag-evaluation",
+    "rank": 1,
+    "status": "Merged",
+    "url": "https://github.com/PostHog/posthog-android/pull/997",
+    "release": null
+  },
+  {
+    "repo": "PostHog/posthog-android",
+    "number": 996,
+    "summary": "Ordered condition groups and early exit — JVM",
+    "case": "flag-evaluation",
+    "rank": 1,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-android/pull/996",
+    "release": {
+      "tag": "server-v2.26.1",
+      "url": "https://github.com/PostHog/posthog-android/releases/tag/server-v2.26.1"
+    }
+  },
+  {
+    "repo": "elastic/beats",
+    "number": 54935,
+    "summary": "Shared retry and panic recovery for legacy providers",
+    "case": "filebeat-resilience",
+    "rank": 2,
+    "status": "Merged",
+    "url": "https://github.com/elastic/beats/pull/54935",
+    "release": null
+  },
+  {
+    "repo": "PostHog/posthog-js",
+    "number": 5842,
+    "summary": "Flush analytics in short-lived runtimes",
+    "case": "mcp-telemetry",
+    "rank": 3,
+    "status": "Merged",
+    "url": "https://github.com/PostHog/posthog-js/pull/5842",
+    "release": null
+  },
+  {
+    "repo": "PostHog/posthog-js",
+    "number": 5843,
+    "summary": "Derive event properties from tool results",
+    "case": "mcp-telemetry",
+    "rank": 3,
+    "status": "Merged",
+    "url": "https://github.com/PostHog/posthog-js/pull/5843",
+    "release": null
+  },
+  {
+    "repo": "elastic/esdiag",
+    "number": 470,
+    "summary": "Retry only rejected bulk items",
+    "case": "esdiag-backpressure",
+    "rank": 4,
+    "status": "Merged",
+    "url": "https://github.com/elastic/esdiag/pull/470",
+    "release": null
+  },
+  {
+    "repo": "cowprotocol/cow-sdk",
+    "number": 1104,
+    "summary": "Bound HTTP 429 retries and honor Retry-After",
+    "case": "cow-rate-limits",
+    "rank": 5,
+    "status": "Merged",
+    "url": "https://github.com/cowprotocol/cow-sdk/pull/1104",
+    "release": null
+  },
+  {
+    "repo": "getsentry/toolkit",
+    "number": 2478,
+    "summary": "Start set-commits fallback at previous release",
+    "case": "sentry-release-commits",
+    "rank": 6,
+    "status": "Merged",
+    "url": "https://github.com/getsentry/toolkit/pull/2478",
+    "release": null
+  },
+  {
+    "repo": "elastic/elastic-package",
+    "number": 4245,
+    "summary": "Use resolved runner profile",
+    "case": "elastic-package-testing",
+    "rank": 7,
+    "status": "Merged",
+    "url": "https://github.com/elastic/elastic-package/pull/4245",
+    "release": null
+  },
+  {
+    "repo": "elastic/elastic-package",
+    "number": 4258,
+    "summary": "Pass Docker client settings",
+    "case": "elastic-package-testing",
+    "rank": 7,
+    "status": "Merged",
+    "url": "https://github.com/elastic/elastic-package/pull/4258",
+    "release": null
+  },
+  {
+    "repo": "PostHog/posthog-js",
+    "number": 5839,
+    "summary": "Preserve external error handlers",
+    "case": "browser-error-handlers",
+    "rank": 8,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-js/pull/5839",
+    "release": {
+      "tag": "posthog-js@1.455.1",
+      "url": "https://github.com/PostHog/posthog-js/releases/tag/posthog-js%401.455.1"
+    }
+  },
+  {
+    "repo": "elastic/beats",
+    "number": 54934,
+    "summary": "Report single-instance counts",
+    "case": "perfmon",
+    "rank": 9,
+    "status": "Approved",
+    "url": "https://github.com/elastic/beats/pull/54934",
+    "release": null
+  },
+  {
+    "repo": "PostHog/posthog-js",
+    "number": 5829,
+    "summary": "Use visible survey button text",
+    "case": "survey-accessibility",
+    "rank": 10,
+    "status": "Released",
+    "url": "https://github.com/PostHog/posthog-js/pull/5829",
+    "release": {
+      "tag": "posthog-js@1.453.2",
+      "url": "https://github.com/PostHog/posthog-js/releases/tag/posthog-js%401.453.2"
+    }
+  },
+  {
+    "repo": "PostHog/posthog",
+    "number": 138308,
+    "summary": "Accepted via maintainer PR #139166",
+    "case": "toolbar-project-switch",
+    "rank": 11,
+    "status": "Accepted via maintainer PR",
+    "url": "https://github.com/PostHog/posthog/pull/138308",
+    "release": null,
+    "upstream_pr": 139166,
+    "upstream_url": "https://github.com/PostHog/posthog/pull/139166"
+  }
+]
