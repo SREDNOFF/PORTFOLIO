@@ -4,7 +4,7 @@
 
 Open-source engineering portfolio: SDK correctness, resilient infrastructure, developer tooling and AI observability. Every listed contribution links to upstream evidence.
 
-[GitHub](https://github.com/srednoff888-art) · [Website](https://srednoff.agency/en/) · [Work contact](https://srednoff.agency/contacts/)
+[GitHub](https://github.com/srednoff888-art) · [Website](https://srednoff.agency/en/) · [ivan@srednoff.agency](mailto:ivan@srednoff.agency)
 
 ## Verified contributions
 
