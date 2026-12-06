@@ -3,7 +3,10 @@ import json, os, re, urllib.parse, urllib.request
 from pathlib import Path
 from render import render
 ROOT = Path(__file__).resolve().parents[1]
-AUTHOR = 'srednoff888-art'
+AUTHOR = 'SREDNOFF'
+AUTHOR_ID = 288708798
+# Historical attribution remains valid after the account rename.
+AUTHOR_ALIASES = {'srednoff888-art', AUTHOR.lower()}
 TOKEN = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
 def api(path, payload=None):
     if not TOKEN:
@@ -58,7 +61,7 @@ def main():
             continue
         prior=old.get((repo.lower(),n),{})
         pr=get_pr(repo,n)
-        if pr['user']['login'].lower()!=AUTHOR.lower() or pr['base']['repo']['private'] or pr['draft']:
+        if pr['user']['id'] != AUTHOR_ID or pr['base']['repo']['private'] or pr['draft']:
             continue
         release=None
         if pr['merged']:
@@ -72,7 +75,7 @@ def main():
             status='Approved'
         elif prior.get('upstream_pr'):
             upstream=get_pr(repo,prior['upstream_pr']); body=upstream.get('body') or ''
-            if not upstream['merged'] or AUTHOR.lower() not in body.lower() or not re.search(r'#'+str(n)+r'\b',body):
+            if not upstream['merged'] or not any(re.search(r'(?<![\w-])'+re.escape(alias)+r'(?![\w-])', body, re.I) for alias in AUTHOR_ALIASES) or not re.search(r'#'+str(n)+r'\b',body):
                 continue
             status='Accepted via maintainer PR'
         else:
