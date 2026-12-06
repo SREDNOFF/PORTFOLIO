@@ -16,7 +16,7 @@ PR documents coverage for fallback paths, ancestry checks and shallow history be
 
 ## Upstream evidence
 
-- [getsentry/toolkit#2478](https://github.com/getsentry/toolkit/pull/2478) · **Merged**
+- [getsentry/toolkit#2478](https://github.com/getsentry/toolkit/pull/2478) · **Released** · [cli@4.0.0](https://github.com/getsentry/toolkit/releases/tag/cli%404.0.0)
 - [Related issue](https://github.com/getsentry/toolkit/issues/2472)
 
 [Return to portfolio](../README.md)

@@ -16,8 +16,8 @@ Both upstream PRs document the implementation and regression testing; see linked
 
 ## Upstream evidence
 
-- [PostHog/posthog-js#5842](https://github.com/PostHog/posthog-js/pull/5842) · **Merged**
-- [PostHog/posthog-js#5843](https://github.com/PostHog/posthog-js/pull/5843) · **Merged**
+- [PostHog/posthog-js#5842](https://github.com/PostHog/posthog-js/pull/5842) · **Released** · [@posthog/mcp@1.8.0](https://github.com/PostHog/posthog-js/releases/tag/%40posthog/mcp%401.8.0)
+- [PostHog/posthog-js#5843](https://github.com/PostHog/posthog-js/pull/5843) · **Released** · [@posthog/mcp@1.10.0](https://github.com/PostHog/posthog-js/releases/tag/%40posthog/mcp%401.10.0)
 - [Related issue](https://github.com/PostHog/posthog-js/issues/5659)
 - [Related issue](https://github.com/PostHog/posthog-js/issues/5661)
 
