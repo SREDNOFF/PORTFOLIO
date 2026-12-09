@@ -16,7 +16,7 @@ The PR documents timing behavior and regression validation. The change bounds re
 
 ## Upstream evidence
 
-- [cowprotocol/cow-sdk#1104](https://github.com/cowprotocol/cow-sdk/pull/1104) · **Merged**
+- [cowprotocol/cow-sdk#1104](https://github.com/cowprotocol/cow-sdk/pull/1104) · **Released** · [sdk-order-book-v5.0.1](https://github.com/cowprotocol/cow-sdk/releases/tag/sdk-order-book-v5.0.1)
 
 
 [Return to portfolio](../README.md)

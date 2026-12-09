@@ -195,9 +195,12 @@
     "summary": "Bound HTTP 429 retries and honor Retry-After",
     "case": "cow-rate-limits",
     "rank": 5,
-    "status": "Merged",
+    "status": "Released",
     "url": "https://github.com/cowprotocol/cow-sdk/pull/1104",
-    "release": null,
+    "release": {
+      "tag": "sdk-order-book-v5.0.1",
+      "url": "https://github.com/cowprotocol/cow-sdk/releases/tag/sdk-order-book-v5.0.1"
+    },
     "merge_sha": "414dbaa500f87b6c9ba27d47d91081cabd596510"
   },
   {

@@ -18,7 +18,7 @@ A complete index of my public upstream work, with links to pull requests, releas
 | 3 | [PostHog/posthog-js#5842](https://github.com/PostHog/posthog-js/pull/5842) — Flush analytics in short-lived runtimes | Released | [@posthog/mcp@1.8.0](https://github.com/PostHog/posthog-js/releases/tag/%40posthog/mcp%401.8.0) |
 | 3 | [PostHog/posthog-js#5843](https://github.com/PostHog/posthog-js/pull/5843) — Derive event properties from tool results | Released | [@posthog/mcp@1.10.0](https://github.com/PostHog/posthog-js/releases/tag/%40posthog/mcp%401.10.0) |
 | 4 | [elastic/esdiag#470](https://github.com/elastic/esdiag/pull/470) — Retry only rejected bulk items | Merged | — |
-| 5 | [cowprotocol/cow-sdk#1104](https://github.com/cowprotocol/cow-sdk/pull/1104) — Bound HTTP 429 retries and honor Retry-After | Merged | — |
+| 5 | [cowprotocol/cow-sdk#1104](https://github.com/cowprotocol/cow-sdk/pull/1104) — Bound HTTP 429 retries and honor Retry-After | Released | [sdk-order-book-v5.0.1](https://github.com/cowprotocol/cow-sdk/releases/tag/sdk-order-book-v5.0.1) |
 | 6 | [getsentry/toolkit#2478](https://github.com/getsentry/toolkit/pull/2478) — Start set-commits fallback at previous release | Released | [cli@4.0.0](https://github.com/getsentry/toolkit/releases/tag/cli%404.0.0) |
 | 7 | [elastic/elastic-package#4245](https://github.com/elastic/elastic-package/pull/4245) — Use resolved runner profile | Merged | — |
 | 7 | [elastic/elastic-package#4258](https://github.com/elastic/elastic-package/pull/4258) — Pass Docker client settings | Merged | — |
