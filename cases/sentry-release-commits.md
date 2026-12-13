@@ -1,22 +1,24 @@
-# Release commit attribution
+# Attributing commits to the right Sentry release
 
 **Sentry · TypeScript, Git CLI**
 
 ## Problem
 
-Without a matching repository integration, consecutive releases could reuse an overlapping fixed-depth set of commits.
+When no repository integration matched, the CLI sent the most recent commits up to a fixed depth. Two consecutive releases could list the same commits.
 
-## Engineering solution
+<a name="engineering-solution"></a>
 
-Resolve the previous release commit and use its range to HEAD when it is an ancestor. Preserve a warned fallback for unavailable history or rewritten branches.
+## What I changed
+
+I changed the fallback to use `previous..HEAD` when the previous release’s commit is an ancestor of `HEAD`. If the commit is outside the available history, the CLI warns and uses the existing depth limit. The first release still uses that limit.
 
 ## Validation and limitations
 
-PR documents coverage for fallback paths, ancestry checks and shallow history behavior.
+Tests run the command in a temporary Git repository with a mocked API. Three failed before the change. The targeted Windows run had 169 passes and six path-related failures, all six reproducible on `main`. I did not run the full quality gate.
 
 ## Upstream evidence
 
 - [getsentry/toolkit#2478](https://github.com/getsentry/toolkit/pull/2478) · **Released** · [cli@4.0.0](https://github.com/getsentry/toolkit/releases/tag/cli%404.0.0)
-- [Related issue](https://github.com/getsentry/toolkit/issues/2472)
+- [Issue #2472](https://github.com/getsentry/toolkit/issues/2472)
 
 [Return to portfolio](../README.md)

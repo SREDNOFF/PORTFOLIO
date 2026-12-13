@@ -1,41 +1,40 @@
-<div align="center">
+# Ivan Srednev · Forward Deployed AI Engineer
 
-[![Ivan Srednev — Forward Deployed AI Engineer](https://raw.githubusercontent.com/SREDNOFF/PORTFOLIO/main/assets/hero.svg)](https://github.com/SREDNOFF/PORTFOLIO)
+I build AI workflows for operations teams, integrating voice and messaging with their existing software. In open source, I work on SDKs, telemetry and recovery from partial failures.
 
-**AI Solutions & Automation Architect · Open-source contributor**
+[Engineering portfolio](https://github.com/SREDNOFF/PORTFOLIO) · [ivan@srednoff.agency](mailto:ivan@srednoff.agency)
 
-[Engineering portfolio](https://github.com/SREDNOFF/PORTFOLIO) &nbsp;·&nbsp; [Contribution evidence](https://github.com/SREDNOFF/PORTFOLIO/blob/main/CONTRIBUTIONS.md) &nbsp;·&nbsp; [Website](https://srednoff.agency/en/) &nbsp;·&nbsp; [Work email](mailto:ivan@srednoff.agency)
+<a name="engineering-portfolio"></a>
 
-</div>
+## Selected work
 
-I work across AI integrations, developer tooling, SDK correctness and infrastructure reliability. Explore my public engineering work through the actual upstream pull requests, tests and release notes.
+**[Client work · From voice note to broker brief](https://srednoff.agency/en/cases/ai-real-estate-lead-bot-dubai/)**
 
-## Engineering portfolio
+We delivered a Telegram assistant for a Dubai real estate agency in **10 days**. It turns a buyer’s texts and voice notes into a brief for a broker. The model extracts details; the application tracks what’s missing and stops prompting when the broker takes over.
 
-[![Live verified contribution evidence — opens the full register](https://raw.githubusercontent.com/SREDNOFF/PORTFOLIO/main/assets/evidence.svg)](https://github.com/SREDNOFF/PORTFOLIO/blob/main/CONTRIBUTIONS.md)
+**[PostHog · MCP analytics without raw tool responses](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/mcp-telemetry.md)**
 
-<sub>Evidence is refreshed daily in the portfolio repository. Released PRs are a subset of directly merged PRs; approved and maintainer-transferred work is labeled separately.</sub>
+I added [`resultProperties`](https://github.com/PostHog/posthog-js/pull/5843) so an MCP server can log a result count without sending the results themselves to analytics. PostHog cites this implementation in its [cross-SDK proposal](https://github.com/PostHog/sdk-specs/pull/268). I also added [`analytics.flush()`](https://github.com/PostHog/posthog-js/pull/5842) for runtimes that shut down after each request.
 
-### Selected work
+**[Elastic · Filebeat recovery after a failed sync](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/filebeat-resilience.md)**
 
-| Area | Engineering contribution | Evidence |
-| --- | --- | --- |
-| **AI / MCP** | Reliable telemetry in short-lived runtimes and result-derived event properties | [PostHog MCP SDK case](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/mcp-telemetry.md) · [#5842](https://github.com/PostHog/posthog-js/pull/5842) · [#5843](https://github.com/PostHog/posthog-js/pull/5843) |
-| **Cross-SDK correctness** | Consistent feature flag behavior across TypeScript, Python, Go, Rust and Kotlin | [PostHog SDK case](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/flag-evaluation.md) · [#5840](https://github.com/PostHog/posthog-js/pull/5840) |
-| **Infrastructure** | Recover from failed identity syncs and retry only rejected bulk items | [Elastic Filebeat](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/filebeat-resilience.md) · [Elastic esdiag](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/esdiag-backpressure.md) |
-| **API reliability / DX** | Bounded HTTP 429 retries and correct release commit ranges | [CoW Protocol](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/cow-rate-limits.md) · [Sentry](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/sentry-release-commits.md) |
+For four identity providers, I cut the default wait before retrying a failed full sync from **24 hours to 15 minutes**. A successful incremental update can no longer hide the failure.
 
-[**Explore all engineering cases →**](https://github.com/SREDNOFF/PORTFOLIO#engineering-case-index)
+<a name="engineering-focus"></a>
 
-## Engineering focus
+## Open-source contributions
 
-- **Agentic systems:** AI integrations, MCP, API orchestration and observability.
-- **Reliability:** retries, backpressure, fault isolation and regression testing.
-- **SDKs and tooling:** TypeScript / Node.js, Python, Go, Rust and Kotlin.
+[![Open-source contributions, direct merges, releases and case studies](https://raw.githubusercontent.com/SREDNOFF/PORTFOLIO/main/assets/evidence.svg)](https://github.com/SREDNOFF/PORTFOLIO/blob/main/CONTRIBUTIONS.md)
 
-I use AI to investigate unfamiliar codebases, develop fixes and build regression tests. See [how I work](https://github.com/SREDNOFF/PORTFOLIO#how-i-work) and the original PRs for details.
+[All case studies](https://github.com/SREDNOFF/PORTFOLIO#engineering-case-index) · [Pull requests and releases](https://github.com/SREDNOFF/PORTFOLIO/blob/main/CONTRIBUTIONS.md)
 
-## Contact
+- **[PostHog feature flags](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/flag-evaluation.md):** five SDKs now defer decisions that depend on [server-owned metadata](https://github.com/PostHog/posthog-js/pull/5840).
+- **[Elastic esdiag](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/esdiag-backpressure.md):** the exporter retries only the documents Elasticsearch rejects with `429` in an HTTP 200 response.
+- **[CoW Protocol](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/cow-rate-limits.md):** the order book SDK honors `Retry-After` and caps retries for rate-limited requests.
+- **[Sentry CLI](https://github.com/SREDNOFF/PORTFOLIO/blob/main/cases/sentry-release-commits.md):** the CLI uses the previous release to avoid attributing the same commits twice.
 
-**[ivan@srednoff.agency](mailto:ivan@srednoff.agency)** · [srednoff.agency](https://srednoff.agency/en/) · [@SREDNOFF](https://github.com/SREDNOFF)
+I use AI to investigate bugs, develop fixes and write regression tests. [How I verify changes](https://github.com/SREDNOFF/PORTFOLIO#verification-and-ai-assisted-engineering).
 
+<a name="contact"></a>
+
+[Srednoff.Agency](https://srednoff.agency/en/) · [@SREDNOFF](https://github.com/SREDNOFF)

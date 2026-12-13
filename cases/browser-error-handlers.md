@@ -1,22 +1,24 @@
-# Browser error-handler interoperability
+# Preserving other tools’ browser error handlers
 
 **PostHog · TypeScript, Browser SDK**
 
 ## Problem
 
-Stopping or restarting exception autocapture could remove error handlers installed by other tools after the SDK initialized.
+When PostHog stopped or restarted error capture, it could restore an old handler and silently disconnect a tool installed after it.
 
-## Engineering solution
+<a name="engineering-solution"></a>
 
-Remove the SDK-owned layer where possible and leave external wrappers intact; stopped capture becomes inert when a wrapper cannot be safely removed.
+## What I changed
+
+I changed the SDK to remove its own wrapper when it can do so safely. If another tool wraps it, the old layer stops capturing but continues forwarding errors. Restarting capture then records each error once.
 
 ## Validation and limitations
 
-Upstream release notes confirm preservation of window and console handlers.
+Six regression tests failed on the original code. They cover keeping a later handler active and avoiding duplicate capture after restart for `window.onerror`, `window.onunhandledrejection` and `console.error`. All 141 exception capture tests passed with the fix. A Chromium check also covered 50 restarts under two wrapper layers.
 
 ## Upstream evidence
 
 - [PostHog/posthog-js#5839](https://github.com/PostHog/posthog-js/pull/5839) · **Released** · [posthog-js@1.455.1](https://github.com/PostHog/posthog-js/releases/tag/posthog-js%401.455.1)
-- [Related issue](https://github.com/PostHog/posthog-js/issues/5837)
+- [Issue #5837](https://github.com/PostHog/posthog-js/issues/5837)
 
 [Return to portfolio](../README.md)

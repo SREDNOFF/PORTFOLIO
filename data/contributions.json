@@ -2,7 +2,7 @@
   {
     "repo": "PostHog/posthog-android",
     "number": 996,
-    "summary": "Ordered condition groups and early exit — JVM",
+    "summary": "Respect condition order and early exit in the JVM evaluator",
     "case": "flag-evaluation",
     "rank": 1,
     "status": "Released",
@@ -16,7 +16,7 @@
   {
     "repo": "PostHog/posthog-android",
     "number": 997,
-    "summary": "Early-access enrollment — JVM",
+    "summary": "Check early-access enrollment in the JVM evaluator",
     "case": "flag-evaluation",
     "rank": 1,
     "status": "Released",
@@ -30,7 +30,7 @@
   {
     "repo": "PostHog/posthog-android",
     "number": 998,
-    "summary": "Unsupported metadata filters — JVM",
+    "summary": "Treat unsupported metadata filters as inconclusive on the JVM",
     "case": "flag-evaluation",
     "rank": 1,
     "status": "Released",
@@ -44,7 +44,7 @@
   {
     "repo": "PostHog/posthog-go",
     "number": 464,
-    "summary": "Early-access enrollment — Go",
+    "summary": "Check early-access enrollment in Go",
     "case": "flag-evaluation",
     "rank": 1,
     "status": "Released",
@@ -58,7 +58,7 @@
   {
     "repo": "PostHog/posthog-go",
     "number": 465,
-    "summary": "Unsupported metadata filters — Go",
+    "summary": "Treat unsupported metadata filters as inconclusive in Go",
     "case": "flag-evaluation",
     "rank": 1,
     "status": "Released",
@@ -72,7 +72,7 @@
   {
     "repo": "PostHog/posthog-js",
     "number": 5840,
-    "summary": "Unsupported metadata filters — Node.js",
+    "summary": "Treat unsupported metadata filters as inconclusive in Node.js",
     "case": "flag-evaluation",
     "rank": 1,
     "status": "Released",
@@ -86,7 +86,7 @@
   {
     "repo": "PostHog/posthog-js",
     "number": 5841,
-    "summary": "Early-access enrollment — Node.js",
+    "summary": "Check early-access enrollment in Node.js",
     "case": "flag-evaluation",
     "rank": 1,
     "status": "Released",
@@ -100,7 +100,7 @@
   {
     "repo": "PostHog/posthog-python",
     "number": 1288,
-    "summary": "Unsupported metadata filters — Python",
+    "summary": "Treat unsupported metadata filters as inconclusive in Python",
     "case": "flag-evaluation",
     "rank": 1,
     "status": "Released",
@@ -114,7 +114,7 @@
   {
     "repo": "PostHog/posthog-rs",
     "number": 396,
-    "summary": "Early-access enrollment — Rust",
+    "summary": "Check early-access enrollment in Rust",
     "case": "flag-evaluation",
     "rank": 1,
     "status": "Released",
@@ -128,7 +128,7 @@
   {
     "repo": "PostHog/posthog-rs",
     "number": 397,
-    "summary": "Unsupported metadata filters — Rust",
+    "summary": "Treat unsupported metadata filters as inconclusive in Rust",
     "case": "flag-evaluation",
     "rank": 1,
     "status": "Released",
@@ -142,7 +142,7 @@
   {
     "repo": "elastic/beats",
     "number": 54935,
-    "summary": "Shared retry and panic recovery for legacy providers",
+    "summary": "Retry failed full syncs and recover from panics in Filebeat",
     "case": "filebeat-resilience",
     "rank": 2,
     "status": "Released",
@@ -156,7 +156,7 @@
   {
     "repo": "PostHog/posthog-js",
     "number": 5842,
-    "summary": "Flush analytics in short-lived runtimes",
+    "summary": "Flush pending MCP events before a request ends",
     "case": "mcp-telemetry",
     "rank": 3,
     "status": "Released",
@@ -170,7 +170,7 @@
   {
     "repo": "PostHog/posthog-js",
     "number": 5843,
-    "summary": "Derive event properties from tool results",
+    "summary": "Extract event properties from MCP tool results",
     "case": "mcp-telemetry",
     "rank": 3,
     "status": "Released",
@@ -184,7 +184,7 @@
   {
     "repo": "elastic/esdiag",
     "number": 470,
-    "summary": "Retry only rejected bulk items",
+    "summary": "Retry only bulk items rejected with 429",
     "case": "esdiag-backpressure",
     "rank": 4,
     "status": "Merged",
@@ -195,7 +195,7 @@
   {
     "repo": "cowprotocol/cow-sdk",
     "number": 1104,
-    "summary": "Bound HTTP 429 retries and honor Retry-After",
+    "summary": "Honor Retry-After and cap retries for HTTP 429",
     "case": "cow-rate-limits",
     "rank": 5,
     "status": "Released",
@@ -209,7 +209,7 @@
   {
     "repo": "getsentry/toolkit",
     "number": 2478,
-    "summary": "Start set-commits fallback at previous release",
+    "summary": "Use the previous release as the fallback commit boundary",
     "case": "sentry-release-commits",
     "rank": 6,
     "status": "Released",
@@ -223,7 +223,7 @@
   {
     "repo": "elastic/elastic-package",
     "number": 4245,
-    "summary": "Use resolved runner profile",
+    "summary": "Run test scripts with the selected stack profile",
     "case": "elastic-package-testing",
     "rank": 7,
     "status": "Merged",
@@ -234,7 +234,7 @@
   {
     "repo": "elastic/elastic-package",
     "number": 4258,
-    "summary": "Pass Docker client settings",
+    "summary": "Pass Docker client settings to test scripts",
     "case": "elastic-package-testing",
     "rank": 7,
     "status": "Merged",
@@ -245,7 +245,7 @@
   {
     "repo": "PostHog/posthog-js",
     "number": 5839,
-    "summary": "Preserve external error handlers",
+    "summary": "Preserve browser error handlers installed after the SDK",
     "case": "browser-error-handlers",
     "rank": 8,
     "status": "Released",
@@ -259,7 +259,7 @@
   {
     "repo": "elastic/beats",
     "number": 54934,
-    "summary": "Report single-instance counts",
+    "summary": "Report a single worker without counting aggregate metrics",
     "case": "perfmon",
     "rank": 9,
     "status": "Approved",
@@ -269,7 +269,7 @@
   {
     "repo": "PostHog/posthog-js",
     "number": 5829,
-    "summary": "Use visible survey button text",
+    "summary": "Use visible survey button text as the accessible name",
     "case": "survey-accessibility",
     "rank": 10,
     "status": "Released",
@@ -283,7 +283,7 @@
   {
     "repo": "PostHog/posthog",
     "number": 138308,
-    "summary": "Accepted via maintainer PR #139166",
+    "summary": "Verify the active project after a toolbar switch",
     "case": "toolbar-project-switch",
     "rank": 11,
     "status": "Accepted via maintainer PR",
