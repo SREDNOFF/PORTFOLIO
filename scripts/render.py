@@ -36,7 +36,7 @@ def render():
     assets = ROOT / 'assets'
     assets.mkdir(exist_ok=True)
     (assets / 'evidence.svg').write_text(metrics_svg(stats), encoding='utf-8')
-    readme = HEADER + f"## Open-source contributions\n\n[![Contribution metrics: public upstream PRs, merges, releases and case studies](assets/evidence.svg)](CONTRIBUTIONS.md)\n\n**{stats['qualifying']} contributions · {stats['merged']} merged directly · {stats['released']} included in releases**\n\nAlso tracked: **{stats['approved']} approved · {stats['credited']} integrated by a maintainer.** Released changes are part of the merged total. [Explore the complete PR and release history →](CONTRIBUTIONS.md)\n\n## Selected engineering work\n\n"
+    readme = HEADER + f"## Open-source contributions\n\n[![Contribution metrics: public upstream PRs, merges, releases and case studies](assets/evidence.svg)](CONTRIBUTIONS.md)\n\n**{stats['qualifying']} contributions · {stats['merged']} merged directly · {stats['released']} included in releases**\n\nAlso tracked: **{stats['approved']} approved · {stats['credited']} integrated by a maintainer.** Released changes are part of the merged total. [View selected PRs and releases →](CONTRIBUTIONS.md)\n\n## Selected engineering work\n\n"
     active_slugs = {c['slug'] for c in cases if any(r.get('case') == c['slug'] for r in rows)}
     readme += '\n'.join(f"- **[{title}](cases/{slug}.md)** — {outcome}" for slug, title, outcome in HIGHLIGHTS if slug in active_slugs)
     readme += "\n\n## Engineering case index\n\n| Priority | Case | Stack | PRs |\n|---:|---|---|---:|\n"
@@ -54,9 +54,9 @@ def render():
         content+='\n'.join('- '+evidence(x) for x in matched)+'\n'
         content+='\n'.join(f'- [Related issue]({x})' for x in c['issues'])+'\n\n[Return to portfolio](../README.md)\n'
         path.write_text(content)
-    readme+='\n[Complete contribution register →](CONTRIBUTIONS.md)\n\n'+POLICY
+    readme+='\n[Contribution register →](CONTRIBUTIONS.md)\n\n'+POLICY
     (ROOT/'README.md').write_text(readme)
-    register='# Open-source contributions\n\nA complete index of my public upstream work, with links to pull requests, releases and maintainer attribution. Released changes are also merged; approved changes are still awaiting merge.\n\n| Priority | Contribution | Status | Release / attribution |\n|---:|---|---|---|\n'
+    register='# Open-source contributions\n\nSelected contributions to external open-source projects. Released changes are a subset of direct merges. Approved PRs are still open. Changes integrated through a maintainer’s PR are listed separately.\n\n| Priority | Contribution | Status | Release / attribution |\n|---:|---|---|---|\n'
     for x in rows:
         rel=x.get('release')
         extra=f"[{rel['tag']}]({rel['url']})" if rel else (f"[Maintainer PR]({x['upstream_url']})" if x.get('upstream_url') else '—')

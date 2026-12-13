@@ -14,9 +14,9 @@ I work across AI integrations, SDKs and resilient infrastructure. This portfolio
 
 [![Contribution metrics: public upstream PRs, merges, releases and case studies](assets/evidence.svg)](CONTRIBUTIONS.md)
 
-**22 contributions · 20 merged directly · 16 included in releases**
+**22 contributions · 20 merged directly · 17 included in releases**
 
-Also tracked: **1 approved · 1 integrated by a maintainer.** Released changes are part of the merged total. [Explore the complete PR and release history →](CONTRIBUTIONS.md)
+Also tracked: **1 approved · 1 integrated by a maintainer.** Released changes are part of the merged total. [View selected PRs and releases →](CONTRIBUTIONS.md)
 
 ## Selected engineering work
 
@@ -41,7 +41,7 @@ Also tracked: **1 approved · 1 integrated by a maintainer.** Released changes a
 | 10 | [Accessible survey controls](cases/survey-accessibility.md) — PostHog | TypeScript, React, accessibility | 1 |
 | 11 | [Toolbar project-switch correctness](cases/toolbar-project-switch.md) — PostHog | TypeScript, Chrome extension | 1 |
 
-[Complete contribution register →](CONTRIBUTIONS.md)
+[Contribution register →](CONTRIBUTIONS.md)
 
 <a name="verification-and-ai-assisted-engineering"></a>
 

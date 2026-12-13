@@ -8,11 +8,13 @@ Short-lived MCP runtimes could shut down before asynchronous analytics reached t
 
 ## Engineering solution
 
-Added an explicit analytics flush that waits for pending captures, and a resultProperties hook that derives event properties independently of raw response capture.
+Added `analytics.flush()` to wait for pending captures before flushing the client queue. The `resultProperties` hook lets hosts record a status or item count without retaining the raw response. It ignores reserved `$mcp_*` keys.
 
 ## Validation and limitations
 
-Both upstream PRs document the implementation and regression testing; see linked PRs for exact test scope. No claim is made about customer deployment.
+A PostHog reviewer [confirmed that all 1,346 tests passed on `bf239f8`](https://github.com/PostHog/posthog-js/pull/5843#issuecomment-7205982882) and that removing the rejection handler made the new regression test fail.
+
+PostHog’s [merged proposal for a cross-SDK host properties specification](https://github.com/PostHog/sdk-specs/pull/268) cites #5843 as the JavaScript implementation.
 
 ## Upstream evidence
 

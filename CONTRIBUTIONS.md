@@ -1,6 +1,6 @@
 # Open-source contributions
 
-A complete index of my public upstream work, with links to pull requests, releases and maintainer attribution. Released changes are also merged; approved changes are still awaiting merge.
+Selected contributions to external open-source projects. Released changes are a subset of direct merges. Approved PRs are still open. Changes integrated through a maintainer’s PR are listed separately.
 
 | Priority | Contribution | Status | Release / attribution |
 |---:|---|---|---|
@@ -14,7 +14,7 @@ A complete index of my public upstream work, with links to pull requests, releas
 | 1 | [PostHog/posthog-python#1288](https://github.com/PostHog/posthog-python/pull/1288) — Unsupported metadata filters — Python | Released | [posthog-v8.2.8](https://github.com/PostHog/posthog-python/releases/tag/posthog-v8.2.8) |
 | 1 | [PostHog/posthog-rs#396](https://github.com/PostHog/posthog-rs/pull/396) — Early-access enrollment — Rust | Released | [posthog-v1.5.0](https://github.com/PostHog/posthog-rs/releases/tag/posthog-v1.5.0) |
 | 1 | [PostHog/posthog-rs#397](https://github.com/PostHog/posthog-rs/pull/397) — Unsupported metadata filters — Rust | Released | [posthog-v1.7.1](https://github.com/PostHog/posthog-rs/releases/tag/posthog-v1.7.1) |
-| 2 | [elastic/beats#54935](https://github.com/elastic/beats/pull/54935) — Shared retry and panic recovery for legacy providers | Merged | — |
+| 2 | [elastic/beats#54935](https://github.com/elastic/beats/pull/54935) — Shared retry and panic recovery for legacy providers | Released | [v9.6.0](https://github.com/elastic/beats/releases/tag/v9.6.0) |
 | 3 | [PostHog/posthog-js#5842](https://github.com/PostHog/posthog-js/pull/5842) — Flush analytics in short-lived runtimes | Released | [@posthog/mcp@1.8.0](https://github.com/PostHog/posthog-js/releases/tag/%40posthog/mcp%401.8.0) |
 | 3 | [PostHog/posthog-js#5843](https://github.com/PostHog/posthog-js/pull/5843) — Derive event properties from tool results | Released | [@posthog/mcp@1.10.0](https://github.com/PostHog/posthog-js/releases/tag/%40posthog/mcp%401.10.0) |
 | 4 | [elastic/esdiag#470](https://github.com/elastic/esdiag/pull/470) — Retry only rejected bulk items | Merged | — |

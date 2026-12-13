@@ -145,9 +145,12 @@
     "summary": "Shared retry and panic recovery for legacy providers",
     "case": "filebeat-resilience",
     "rank": 2,
-    "status": "Merged",
+    "status": "Released",
     "url": "https://github.com/elastic/beats/pull/54935",
-    "release": null,
+    "release": {
+      "tag": "v9.6.0",
+      "url": "https://github.com/elastic/beats/releases/tag/v9.6.0"
+    },
     "merge_sha": "f081b89973c25e09e4bdf46d5f8471c0f155b811"
   },
   {

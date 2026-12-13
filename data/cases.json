@@ -21,7 +21,7 @@
     "stack": "Go, concurrency, observability",
     "problem": "Failed full syncs in four legacy identity providers waited until the next full-sync interval; panics stopped inputs and successful incremental updates could erase degraded status.",
     "solution": "Extracted a shared sync loop, added bounded exponential backoff and panic recovery, and preserved degraded status until a successful full sync.",
-    "validation": "PR reports race-enabled tests and stress runs: 1,035 legacy retry test executions and 3,560 shared sync-loop test executions without failure. Integration-tag tests were not run.",
+    "validation": "PR reports race-enabled tests and stress runs: 1,035 legacy retry test executions and 3,560 shared sync-loop test executions without failure. Integration-tag tests were not run.\n\nElastic backported the fix to [9.5 (#55019)](https://github.com/elastic/beats/pull/55019) and [9.6 (#55020)](https://github.com/elastic/beats/pull/55020). The [v9.6.0 tag includes the 9.6 backport](https://github.com/elastic/beats/compare/32d42176954deccbc07f7e22c208eda40b29849d...v9.6.0).",
     "issues": [
       "https://github.com/elastic/beats/issues/54495"
     ]
@@ -33,8 +33,8 @@
     "organization": "PostHog",
     "stack": "TypeScript, Node.js, MCP",
     "problem": "Short-lived MCP runtimes could shut down before asynchronous analytics reached the client queue. Disabling response payload capture also removed useful result-level signals.",
-    "solution": "Added an explicit analytics flush that waits for pending captures, and a resultProperties hook that derives event properties independently of raw response capture.",
-    "validation": "Both upstream PRs document the implementation and regression testing; see linked PRs for exact test scope. No claim is made about customer deployment.",
+    "solution": "Added `analytics.flush()` to wait for pending captures before flushing the client queue. The `resultProperties` hook lets hosts record a status or item count without retaining the raw response. It ignores reserved `$mcp_*` keys.",
+    "validation": "A PostHog reviewer [confirmed that all 1,346 tests passed on `bf239f8`](https://github.com/PostHog/posthog-js/pull/5843#issuecomment-7205982882) and that removing the rejection handler made the new regression test fail.\n\nPostHog’s [merged proposal for a cross-SDK host properties specification](https://github.com/PostHog/sdk-specs/pull/268) cites #5843 as the JavaScript implementation.",
     "issues": [
       "https://github.com/PostHog/posthog-js/issues/5659",
       "https://github.com/PostHog/posthog-js/issues/5661"
