@@ -2,12 +2,12 @@
   {
     "rank": 1,
     "slug": "flag-evaluation",
-    "title": "Consistent feature flags across five SDKs",
+    "title": "Cross-SDK feature flag correctness",
     "organization": "PostHog",
     "stack": "TypeScript, Python, Go, Rust, Kotlin",
-    "problem": "An app could pass its own `created_at` value and change a local flag decision. PostHog’s server uses the date it first saw the person. The two dates can differ, so the same flag could return different answers for the same person.",
-    "solution": "I changed five SDKs to treat filters on unsupported metadata as inconclusive. Another condition can still decide the flag locally. If the result remains uncertain, the SDK can ask the server.\n\nI also fixed early-access enrollment in four SDKs so an explicit opt-out takes precedence over rollout rules. On the JVM, I preserved condition order and made `early_exit` distinguish a rollout exclusion from a filter mismatch.",
-    "validation": "Tests cover metadata, negated cohorts, dependent flags, enrollment and rollout order. Five of seven JVM ordering tests failed before the fix. The Rust suite passed all 473 library tests after a maintainer’s follow-up on macOS. Two unrelated timing tests were intermittent in parallel on Windows. For enrollment, 1,337 JVM client tests passed; the server suite had one Windows snapshot failure that also occurred on unchanged `main`.",
+    "problem": "Local evaluators could disagree with the remote flags service when metadata filters were interpreted as caller properties, enrollment was ignored, or groups were reordered.",
+    "solution": "Implemented spec-aligned unsupported-filter handling in five SDKs; early-access enrollment in four SDKs; ordered conditions and early-exit semantics in the JVM SDK. Unknown metadata becomes inconclusive instead of producing an incorrect local decision. Missing enrollment falls back to the server.",
+    "validation": "Regression tests exercise unsupported filters, cohorts, negation, dependencies, enrollment and rollout ordering. The Rust metadata PR reports 473 passing library tests after maintainer review; JVM enrollment reports 1,337 passing client tests and a known baseline server snapshot failure. See individual PRs for platform-specific caveats.",
     "issues": [
       "https://github.com/PostHog/posthog/issues/137503",
       "https://github.com/PostHog/posthog/issues/138580"
@@ -16,12 +16,12 @@
   {
     "rank": 2,
     "slug": "filebeat-resilience",
-    "title": "Recovering from failed Filebeat syncs",
+    "title": "Filebeat entity analytics resilience",
     "organization": "Elastic",
     "stack": "Go, concurrency, observability",
-    "problem": "When a full sync failed, Filebeat’s legacy Okta, Entra ID, Jamf and Active Directory inputs could wait 24 hours before trying again. An incremental update could make an unhealthy input look healthy. A panic could stop it altogether.",
-    "solution": "I moved four copies of the sync loop into one implementation. With the default settings, the first retry runs after 15 minutes. Each subsequent failure doubles the delay up to 24 hours. The loop catches panics within a sync and keeps the input marked `Degraded` until a full sync succeeds.",
-    "validation": "The retry test failed on all four providers before the fix. With the race detector enabled, the legacy retry tests ran 1,035 times and the shared loop tests ran 3,560 times without a failure. I did not run tests with the `integration` tag.\n\nElastic backported the fix to [9.5 (#55019)](https://github.com/elastic/beats/pull/55019) and [9.6 (#55020)](https://github.com/elastic/beats/pull/55020). [The 9.6 backport is in v9.6.0](https://github.com/elastic/beats/compare/32d42176954deccbc07f7e22c208eda40b29849d...v9.6.0).",
+    "problem": "Failed full syncs in four legacy identity providers waited until the next full-sync interval; panics stopped inputs and successful incremental updates could erase degraded status.",
+    "solution": "Extracted a shared sync loop, added bounded exponential backoff and panic recovery, and preserved degraded status until a successful full sync.",
+    "validation": "PR reports race-enabled tests and stress runs: 1,035 legacy retry test executions and 3,560 shared sync-loop test executions without failure. Integration-tag tests were not run.\n\nElastic backported the fix to [9.5 (#55019)](https://github.com/elastic/beats/pull/55019) and [9.6 (#55020)](https://github.com/elastic/beats/pull/55020). The [v9.6.0 tag includes the 9.6 backport](https://github.com/elastic/beats/compare/32d42176954deccbc07f7e22c208eda40b29849d...v9.6.0).",
     "issues": [
       "https://github.com/elastic/beats/issues/54495"
     ]
@@ -29,12 +29,12 @@
   {
     "rank": 3,
     "slug": "mcp-telemetry",
-    "title": "MCP analytics without raw tool responses",
+    "title": "MCP SDK telemetry and lifecycle",
     "organization": "PostHog",
     "stack": "TypeScript, Node.js, MCP",
-    "problem": "A search tool can return no results and still work correctly. A host that discarded the raw response had no easy way to record that distinction. On short-lived servers, even the event itself could disappear if the host shut down before the SDK queued it.",
-    "solution": "I added `resultProperties` so hosts can extract a status or count before discarding the payload. The hook ignores reserved `$mcp_*` keys. Hosts choose which values to send; the SDK does not apply payload redaction to those values.\n\nI also added `analytics.flush()`, which waits for captures already in progress, then flushes the client queue. For a streaming response, the host calls it when the stream ends.",
-    "validation": "A PostHog reviewer [ran all 1,346 tests on `bf239f8`](https://github.com/PostHog/posthog-js/pull/5843#issuecomment-7205982882). All passed. Removing the rejection handler made the new regression test fail.\n\nPostHog’s [cross-SDK proposal for host properties](https://github.com/PostHog/sdk-specs/pull/268) cites my JavaScript implementation in #5843 and identifies follow-up work for each SDK.",
+    "problem": "Short-lived MCP runtimes could shut down before asynchronous analytics reached the client queue. Disabling response payload capture also removed useful result-level signals.",
+    "solution": "Added `analytics.flush()` to wait for pending captures before flushing the client queue. The `resultProperties` hook lets hosts record a status or item count without retaining the raw response. It ignores reserved `$mcp_*` keys.",
+    "validation": "A PostHog reviewer [confirmed that all 1,346 tests passed on `bf239f8`](https://github.com/PostHog/posthog-js/pull/5843#issuecomment-7205982882) and that removing the rejection handler made the new regression test fail.\n\nPostHog’s [merged proposal for a cross-SDK host properties specification](https://github.com/PostHog/sdk-specs/pull/268) cites #5843 as the JavaScript implementation.",
     "issues": [
       "https://github.com/PostHog/posthog-js/issues/5659",
       "https://github.com/PostHog/posthog-js/issues/5661"
@@ -43,12 +43,12 @@
   {
     "rank": 4,
     "slug": "esdiag-backpressure",
-    "title": "Retrying only rejected Elasticsearch documents",
+    "title": "Elasticsearch bulk export backpressure",
     "organization": "Elastic",
     "stack": "Rust, HTTP, distributed systems",
-    "problem": "Elasticsearch can return HTTP 200 for a bulk request while rejecting individual documents with `429`. The exporter retried request-level rate limits but counted those documents as permanent failures.",
-    "solution": "I changed the exporter to retry only the throttled documents, in their original order, using the existing backoff. Successful writes still count if the retry fails. A permanent mapping error stays out of the retry queue.",
-    "validation": "One regression test starts with four item statuses: `201, 429, 400, 429`. Only items 2 and 4 go back. After one more retry of item 4, the exporter reports three writes, one error and one batch.\n\nAll 22 Elasticsearch exporter tests passed. The wider Windows suite had four failures, all reproducible on unchanged `main`.",
+    "problem": "HTTP 200 bulk responses could contain per-document 429 failures; the exporter treated those as permanent failures and dropped documents.",
+    "solution": "Retry only rejected items in original order with existing backoff. Preserve successful-document counts across resend failures and avoid double-counting batches.",
+    "validation": "PR reports all 22 exporter tests passing, including partial success, retry exhaustion and fatal resend failures. Four broader Windows failures also occurred on unchanged main.",
     "issues": [
       "https://github.com/elastic/esdiag/issues/463"
     ]
@@ -56,23 +56,23 @@
   {
     "rank": 5,
     "slug": "cow-rate-limits",
-    "title": "Respecting rate limits in the CoW order book SDK",
+    "title": "CoW SDK rate-limit handling",
     "organization": "CoW Protocol",
     "stack": "TypeScript, HTTP APIs",
-    "problem": "A server could ask the SDK to wait two seconds and receive another request after 100 milliseconds. A persistent `429` could trigger ten attempts on a fixed schedule.",
-    "solution": "I limited the default policy to two retries for `429`. The SDK reads `Retry-After` as seconds or an HTTP date. It adds a randomized delay when the header is missing or invalid. If the server asks for more than five seconds, the SDK returns the error to the caller rather than retrying early.",
-    "validation": "All 96 order book tests passed. The timing tests use a simulated clock and cover both header formats, retry limits and unchanged behavior for other errors. Browsers can read `Retry-After` only if the server exposes the header.",
+    "problem": "Order-book requests ignored Retry-After and could retry persistent rate limiting ten times on a deterministic schedule.",
+    "solution": "Parse delay-seconds and HTTP-date Retry-After, cap 429 retries at two, use jitter for missing or invalid headers and fail rather than retry early when the requested delay exceeds the supported bound.",
+    "validation": "The PR documents timing behavior and regression validation. The change bounds retry amplification; no production traffic measurements are claimed.",
     "issues": []
   },
   {
     "rank": 6,
     "slug": "sentry-release-commits",
-    "title": "Attributing commits to the right Sentry release",
+    "title": "Release commit attribution",
     "organization": "Sentry",
     "stack": "TypeScript, Git CLI",
-    "problem": "When no repository integration matched, the CLI sent the most recent commits up to a fixed depth. Two consecutive releases could list the same commits.",
-    "solution": "I changed the fallback to use `previous..HEAD` when the previous release’s commit is an ancestor of `HEAD`. If the commit is outside the available history, the CLI warns and uses the existing depth limit. The first release still uses that limit.",
-    "validation": "Tests run the command in a temporary Git repository with a mocked API. Three failed before the change. The targeted Windows run had 169 passes and six path-related failures, all six reproducible on `main`. I did not run the full quality gate.",
+    "problem": "Without a matching repository integration, consecutive releases could reuse an overlapping fixed-depth set of commits.",
+    "solution": "Resolve the previous release commit and use its range to HEAD when it is an ancestor. Preserve a warned fallback for unavailable history or rewritten branches.",
+    "validation": "PR documents coverage for fallback paths, ancestry checks and shallow history behavior.",
     "issues": [
       "https://github.com/getsentry/toolkit/issues/2472"
     ]
@@ -80,12 +80,12 @@
   {
     "rank": 7,
     "slug": "elastic-package-testing",
-    "title": "Keeping Elastic test scripts on the right stack",
+    "title": "Reproducible Elastic package tests",
     "organization": "Elastic",
     "stack": "Go, Docker",
-    "problem": "A developer could select a stack profile with `-p` and still run a script against the default stack. A Docker command inside the script could also connect to a different daemon from the one the runner used.",
-    "solution": "I passed the runner’s resolved profile to scripts and forwarded five Docker client settings when present. An empty value stays unset, matching Docker CLI behavior.",
-    "validation": "Both fixes exercise the script runner itself. Tests cover a selected profile, the default profile, all Docker variables, the host alone and no overrides. I did not run the integration suite or test against Podman.",
+    "problem": "Script tests could use a different stack profile or Docker daemon than the runner.",
+    "solution": "Pass the resolved profile and the supported Docker client environment variables into the script environment.",
+    "validation": "Both PRs report real script-runner regression tests. Integration tests were not run for the profile fix.",
     "issues": [
       "https://github.com/elastic/elastic-package/issues/4240",
       "https://github.com/elastic/elastic-package/issues/4249"
@@ -94,12 +94,12 @@
   {
     "rank": 8,
     "slug": "browser-error-handlers",
-    "title": "Preserving other tools’ browser error handlers",
+    "title": "Browser error-handler interoperability",
     "organization": "PostHog",
     "stack": "TypeScript, Browser SDK",
-    "problem": "When PostHog stopped or restarted error capture, it could restore an old handler and silently disconnect a tool installed after it.",
-    "solution": "I changed the SDK to remove its own wrapper when it can do so safely. If another tool wraps it, the old layer stops capturing but continues forwarding errors. Restarting capture then records each error once.",
-    "validation": "Six regression tests failed on the original code. They cover keeping a later handler active and avoiding duplicate capture after restart for `window.onerror`, `window.onunhandledrejection` and `console.error`. All 141 exception capture tests passed with the fix. A Chromium check also covered 50 restarts under two wrapper layers.",
+    "problem": "Stopping or restarting exception autocapture could remove error handlers installed by other tools after the SDK initialized.",
+    "solution": "Remove the SDK-owned layer where possible and leave external wrappers intact; stopped capture becomes inert when a wrapper cannot be safely removed.",
+    "validation": "Upstream release notes confirm preservation of window and console handlers.",
     "issues": [
       "https://github.com/PostHog/posthog-js/issues/5837"
     ]
@@ -107,25 +107,23 @@
   {
     "rank": 9,
     "slug": "perfmon",
-    "title": "Counting a single IIS worker process",
+    "title": "Windows Perfmon instance accounting",
     "organization": "Elastic",
     "stack": "Go, Windows PDH",
-    "problem": "Metricbeat omitted the worker count when IIS ran a single `w3wp` process. With multiple workers, a counter that missed a sample could overwrite a correct count.",
-    "solution": "I used the wildcard in the query to distinguish a single worker from an aggregate counter such as `_Total`. The code keeps the highest count across counters in the same namespace, so iteration order no longer changes the result.",
-    "validation": "The single-instance regression test failed before the fix. On Windows 10, a live `explorer*` query went from a missing count to `1`, while `_Total` stayed uncounted. All package tests passed. I did not run the IIS metricset on a live server.",
-    "issues": [
-      "https://github.com/elastic/beats/issues/54508"
-    ]
+    "problem": "Single wildcard instances could disappear from worker-process metrics; counter iteration order could overwrite a correct count.",
+    "solution": "Distinguish wildcard queries and retain the maximum count for the namespace, preserving non-wildcard behavior.",
+    "validation": "PR reports a single-instance regression test; upstream review status is tracked separately. Approval does not mean release.",
+    "issues": []
   },
   {
     "rank": 10,
     "slug": "survey-accessibility",
-    "title": "Making screen readers announce the visible button text",
+    "title": "Accessible survey controls",
     "organization": "PostHog",
     "stack": "TypeScript, React, accessibility",
-    "problem": "A German survey could show “Feedback starten” while a screen reader announced “Submit survey”. The same English label replaced the names of the Next and Close buttons.",
-    "solution": "I removed the fixed `aria-label` so each button takes its accessible name from the text on screen. I also updated test selectors to use the words a person sees.",
-    "validation": "The German regression test failed before the change. All 725 survey tests passed with the fix. I updated the browser tests but did not run Playwright locally.",
+    "problem": "A hard-coded English accessible label replaced the configured or translated visible text.",
+    "solution": "Use visible button text as its accessible name and update automated selectors.",
+    "validation": "PR documents a German-language regression test; upstream release notes confirm the change.",
     "issues": [
       "https://github.com/PostHog/posthog/issues/138783"
     ]
@@ -133,12 +131,12 @@
   {
     "rank": 11,
     "slug": "toolbar-project-switch",
-    "title": "Verifying a project switch in the PostHog toolbar",
+    "title": "Toolbar project-switch correctness",
     "organization": "PostHog",
     "stack": "TypeScript, Chrome extension",
-    "problem": "The Chrome side panel could show an error even after switching projects. Both a successful switch and a refusal returned an HTML page with HTTP 200. Parsing that page as JSON always failed.",
-    "solution": "I changed the panel to read the active project from `/api/users/@me` after the switch. It clears the error only when the session points to the requested project.",
-    "validation": "Regression tests cover successful, refused and signed-out requests. I checked the built extension in Chromium against a mock host, not the live PostHog Cloud side panel.\n\nA maintainer merged the change through #139166 and credited my original PR, #138308. The portfolio counts it separately from direct merges.",
+    "problem": "A successful project switch could display an error because an HTTP 200 response with HTML did not establish the active project.",
+    "solution": "Verify the active project through the current-user endpoint and retain the error when switching actually fails.",
+    "validation": "The merged maintainer PR explicitly credits the original contribution and documents mock-host screenshots and regression tests. The real PostHog Cloud side panel was not tested.",
     "issues": [
       "https://github.com/PostHog/posthog/issues/137142"
     ]

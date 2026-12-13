@@ -1,22 +1,18 @@
-# Consistent feature flags across five SDKs
+# Cross-SDK feature flag correctness
 
 **PostHog · TypeScript, Python, Go, Rust, Kotlin**
 
 ## Problem
 
-An app could pass its own `created_at` value and change a local flag decision. PostHog’s server uses the date it first saw the person. The two dates can differ, so the same flag could return different answers for the same person.
+Local evaluators could disagree with the remote flags service when metadata filters were interpreted as caller properties, enrollment was ignored, or groups were reordered.
 
-<a name="engineering-solution"></a>
+## Engineering solution
 
-## What I changed
-
-I changed five SDKs to treat filters on unsupported metadata as inconclusive. Another condition can still decide the flag locally. If the result remains uncertain, the SDK can ask the server.
-
-I also fixed early-access enrollment in four SDKs so an explicit opt-out takes precedence over rollout rules. On the JVM, I preserved condition order and made `early_exit` distinguish a rollout exclusion from a filter mismatch.
+Implemented spec-aligned unsupported-filter handling in five SDKs; early-access enrollment in four SDKs; ordered conditions and early-exit semantics in the JVM SDK. Unknown metadata becomes inconclusive instead of producing an incorrect local decision. Missing enrollment falls back to the server.
 
 ## Validation and limitations
 
-Tests cover metadata, negated cohorts, dependent flags, enrollment and rollout order. Five of seven JVM ordering tests failed before the fix. The Rust suite passed all 473 library tests after a maintainer’s follow-up on macOS. Two unrelated timing tests were intermittent in parallel on Windows. For enrollment, 1,337 JVM client tests passed; the server suite had one Windows snapshot failure that also occurred on unchanged `main`.
+Regression tests exercise unsupported filters, cohorts, negation, dependencies, enrollment and rollout ordering. The Rust metadata PR reports 473 passing library tests after maintainer review; JVM enrollment reports 1,337 passing client tests and a known baseline server snapshot failure. See individual PRs for platform-specific caveats.
 
 ## Upstream evidence
 
@@ -30,7 +26,7 @@ Tests cover metadata, negated cohorts, dependent flags, enrollment and rollout o
 - [PostHog/posthog-python#1288](https://github.com/PostHog/posthog-python/pull/1288) · **Released** · [posthog-v8.2.8](https://github.com/PostHog/posthog-python/releases/tag/posthog-v8.2.8)
 - [PostHog/posthog-rs#396](https://github.com/PostHog/posthog-rs/pull/396) · **Released** · [posthog-v1.5.0](https://github.com/PostHog/posthog-rs/releases/tag/posthog-v1.5.0)
 - [PostHog/posthog-rs#397](https://github.com/PostHog/posthog-rs/pull/397) · **Released** · [posthog-v1.7.1](https://github.com/PostHog/posthog-rs/releases/tag/posthog-v1.7.1)
-- [Issue #137503](https://github.com/PostHog/posthog/issues/137503)
-- [Issue #138580](https://github.com/PostHog/posthog/issues/138580)
+- [Related issue](https://github.com/PostHog/posthog/issues/137503)
+- [Related issue](https://github.com/PostHog/posthog/issues/138580)
 
 [Return to portfolio](../README.md)

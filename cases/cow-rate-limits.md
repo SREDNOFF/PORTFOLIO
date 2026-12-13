@@ -1,23 +1,22 @@
-# Respecting rate limits in the CoW order book SDK
+# CoW SDK rate-limit handling
 
 **CoW Protocol · TypeScript, HTTP APIs**
 
 ## Problem
 
-A server could ask the SDK to wait two seconds and receive another request after 100 milliseconds. A persistent `429` could trigger ten attempts on a fixed schedule.
+Order-book requests ignored Retry-After and could retry persistent rate limiting ten times on a deterministic schedule.
 
-<a name="engineering-solution"></a>
+## Engineering solution
 
-## What I changed
-
-I limited the default policy to two retries for `429`. The SDK reads `Retry-After` as seconds or an HTTP date. It adds a randomized delay when the header is missing or invalid. If the server asks for more than five seconds, the SDK returns the error to the caller rather than retrying early.
+Parse delay-seconds and HTTP-date Retry-After, cap 429 retries at two, use jitter for missing or invalid headers and fail rather than retry early when the requested delay exceeds the supported bound.
 
 ## Validation and limitations
 
-All 96 order book tests passed. The timing tests use a simulated clock and cover both header formats, retry limits and unchanged behavior for other errors. Browsers can read `Retry-After` only if the server exposes the header.
+The PR documents timing behavior and regression validation. The change bounds retry amplification; no production traffic measurements are claimed.
 
 ## Upstream evidence
 
 - [cowprotocol/cow-sdk#1104](https://github.com/cowprotocol/cow-sdk/pull/1104) · **Released** · [sdk-order-book-v5.0.1](https://github.com/cowprotocol/cow-sdk/releases/tag/sdk-order-book-v5.0.1)
+
 
 [Return to portfolio](../README.md)

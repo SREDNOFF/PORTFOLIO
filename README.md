@@ -1,51 +1,55 @@
-[![Ivan Srednev · Forward Deployed AI Engineer](assets/hero.svg)](https://github.com/SREDNOFF)
+[![Ivan Srednev — Engineering portfolio](assets/hero.svg)](https://github.com/SREDNOFF)
 
-# Open-source engineering portfolio
+# Ivan Srednev | Engineering portfolio
 
-My contributions to PostHog, Elastic, Sentry and CoW Protocol focus on how software behaves when data is missing, a process exits early or a request only partly succeeds. Each case links to the original pull request.
+**Forward Deployed AI Engineer · AI Solutions & Automation Architect**
 
-[Selected work](#selected-engineering-work) · [All case studies](#engineering-case-index) · [Pull requests and releases](CONTRIBUTIONS.md)
+I work across AI integrations, SDKs and resilient infrastructure. This portfolio brings together my contributions to established open-source projects: real issues, implementation decisions, regression tests and upstream results.
 
-## Selected engineering work
+[GitHub](https://github.com/SREDNOFF) · [Website](https://srednoff.agency/en/) · [Email](mailto:ivan@srednoff.agency)
 
-**[PostHog · MCP analytics](cases/mcp-telemetry.md)** · I added a hook that lets a host log a search result count without sending the raw response to analytics. PostHog cites the change in its [cross-SDK proposal](https://github.com/PostHog/sdk-specs/pull/268).
-
-**[PostHog · Five feature flag SDKs](cases/flag-evaluation.md)** · A caller’s own `created_at` value could change who saw a feature. Five SDKs now recognize when only the server has the data to decide.
-
-**[Elastic · Filebeat](cases/filebeat-resilience.md)** · Four providers now retry a failed full sync after 15 minutes instead of 24 hours by default. Incremental updates no longer hide the failure.
-
-**[Elastic · Elasticsearch exports](cases/esdiag-backpressure.md)** · HTTP 200 can hide individual rejections. The exporter now retries only the documents that hit a rate limit. Successful writes still count even if the retry fails.
+[Selected work](#selected-engineering-work) · [All cases](#engineering-case-index) · [Pull requests & releases](CONTRIBUTIONS.md)
 
 ## Open-source contributions
 
-[![Contribution totals: selected PRs, direct merges, releases and case studies](assets/evidence.svg)](CONTRIBUTIONS.md)
+[![Contribution metrics: public upstream PRs, merges, releases and case studies](assets/evidence.svg)](CONTRIBUTIONS.md)
 
-**20 PRs merged upstream**, including **17 in published releases**. The [register](CONTRIBUTIONS.md) tracks **22 selected contributions**.
+**22 contributions · 20 merged directly · 17 included in releases**
 
-Approved but still open: **1** · Integrated through a maintainer’s PR: **1**
+Also tracked: **1 approved · 1 integrated by a maintainer.** Released changes are part of the merged total. [View selected PRs and releases →](CONTRIBUTIONS.md)
+
+## Selected engineering work
+
+- **[PostHog · MCP observability](cases/mcp-telemetry.md)** — Make telemetry flush reliably in short-lived runtimes and extract useful event properties without retaining raw tool responses.
+- **[PostHog · Cross-SDK correctness](cases/flag-evaluation.md)** — Align local feature-flag evaluation with server behavior across TypeScript, Python, Go, Rust and Kotlin.
+- **[Elastic · Filebeat resilience](cases/filebeat-resilience.md)** — Recover failed identity synchronization with bounded backoff and panic recovery across legacy providers.
+- **[Elastic · Elasticsearch backpressure](cases/esdiag-backpressure.md)** — Retry only rejected bulk items while preserving successful writes and accurate batch accounting.
 
 ## Engineering case index
 
-| Project | Case study | Stack | PRs |
-|---|---|---|---:|
-| PostHog | [Consistent feature flags across five SDKs](cases/flag-evaluation.md) | TypeScript, Python, Go, Rust, Kotlin | 10 |
-| Elastic | [Recovering from failed Filebeat syncs](cases/filebeat-resilience.md) | Go, concurrency, observability | 1 |
-| PostHog | [MCP analytics without raw tool responses](cases/mcp-telemetry.md) | TypeScript, Node.js, MCP | 2 |
-| Elastic | [Retrying only rejected Elasticsearch documents](cases/esdiag-backpressure.md) | Rust, HTTP, distributed systems | 1 |
-| CoW Protocol | [Respecting rate limits in the CoW order book SDK](cases/cow-rate-limits.md) | TypeScript, HTTP APIs | 1 |
-| Sentry | [Attributing commits to the right Sentry release](cases/sentry-release-commits.md) | TypeScript, Git CLI | 1 |
-| Elastic | [Keeping Elastic test scripts on the right stack](cases/elastic-package-testing.md) | Go, Docker | 2 |
-| PostHog | [Preserving other tools’ browser error handlers](cases/browser-error-handlers.md) | TypeScript, Browser SDK | 1 |
-| Elastic | [Counting a single IIS worker process](cases/perfmon.md) | Go, Windows PDH | 1 |
-| PostHog | [Making screen readers announce the visible button text](cases/survey-accessibility.md) | TypeScript, React, accessibility | 1 |
-| PostHog | [Verifying a project switch in the PostHog toolbar](cases/toolbar-project-switch.md) | TypeScript, Chrome extension | 1 |
+| Priority | Case | Stack | PRs |
+|---:|---|---|---:|
+| 1 | [Cross-SDK feature flag correctness](cases/flag-evaluation.md) — PostHog | TypeScript, Python, Go, Rust, Kotlin | 10 |
+| 2 | [Filebeat entity analytics resilience](cases/filebeat-resilience.md) — Elastic | Go, concurrency, observability | 1 |
+| 3 | [MCP SDK telemetry and lifecycle](cases/mcp-telemetry.md) — PostHog | TypeScript, Node.js, MCP | 2 |
+| 4 | [Elasticsearch bulk export backpressure](cases/esdiag-backpressure.md) — Elastic | Rust, HTTP, distributed systems | 1 |
+| 5 | [CoW SDK rate-limit handling](cases/cow-rate-limits.md) — CoW Protocol | TypeScript, HTTP APIs | 1 |
+| 6 | [Release commit attribution](cases/sentry-release-commits.md) — Sentry | TypeScript, Git CLI | 1 |
+| 7 | [Reproducible Elastic package tests](cases/elastic-package-testing.md) — Elastic | Go, Docker | 2 |
+| 8 | [Browser error-handler interoperability](cases/browser-error-handlers.md) — PostHog | TypeScript, Browser SDK | 1 |
+| 9 | [Windows Perfmon instance accounting](cases/perfmon.md) — Elastic | Go, Windows PDH | 1 |
+| 10 | [Accessible survey controls](cases/survey-accessibility.md) — PostHog | TypeScript, React, accessibility | 1 |
+| 11 | [Toolbar project-switch correctness](cases/toolbar-project-switch.md) — PostHog | TypeScript, Chrome extension | 1 |
+
+[Contribution register →](CONTRIBUTIONS.md)
 
 <a name="verification-and-ai-assisted-engineering"></a>
 
 ## How I work
 
-For a bug fix, I want a regression test that fails on the original code and passes with the patch. I also test the behavior that must stay unchanged. I use AI to trace unfamiliar code, explore fixes and write regression tests. I’m responsible for the changes I submit. The original pull requests document the tools, checks and limits of each test run.
+I use AI as part of my engineering workflow — to explore unfamiliar codebases, investigate bugs, develop fixes and build regression tests. The focus is on understanding the problem, following upstream conventions and producing changes that hold up in review. Original PRs show the AI assistance and testing details.
 
-The [contribution register](CONTRIBUTIONS.md) distinguishes direct merges from approvals and changes a maintainer integrated separately. [GitHub Actions](https://github.com/SREDNOFF/PORTFOLIO/actions/workflows/refresh.yml) checks for updates daily. I select the changes to write up as case studies.
+Every contribution here links to a public pull request. Merged changes, maintainer-approved work and contributions integrated by maintainers are tracked separately; a release label links to a specific upstream release. The case studies highlight the technical problem, the solution and the validation reported in the PR.
 
-[Ivan Srednev](https://github.com/SREDNOFF) · [Srednoff.Agency](https://srednoff.agency/en/) · [ivan@srednoff.agency](mailto:ivan@srednoff.agency)
+This portfolio is updated daily through [GitHub Actions](https://github.com/SREDNOFF/PORTFOLIO/actions/workflows/refresh.yml). New contributions appear in the [full register](CONTRIBUTIONS.md) before being curated into case studies.
+
