@@ -14,7 +14,7 @@ I work across AI integrations, SDKs and resilient infrastructure. This portfolio
 
 [![Contribution metrics: public upstream PRs, merges, releases and case studies](assets/evidence.svg)](CONTRIBUTIONS.md)
 
-**22 contributions · 20 merged directly · 17 included in releases**
+**23 contributions · 21 merged directly · 18 included in releases**
 
 Also tracked: **1 approved · 1 integrated by a maintainer.** Released changes are part of the merged total. [View selected PRs and releases →](CONTRIBUTIONS.md)
 

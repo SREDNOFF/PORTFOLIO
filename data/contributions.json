@@ -291,5 +291,18 @@
     "release": null,
     "upstream_pr": 139166,
     "upstream_url": "https://github.com/PostHog/posthog/pull/139166"
+  },
+  {
+    "repo": "ethereum/ethereum-org-website",
+    "number": 19865,
+    "summary": "Fix stale Swiper touch handlers after teardown",
+    "rank": 12,
+    "status": "Released",
+    "url": "https://github.com/ethereum/ethereum-org-website/pull/19865",
+    "release": {
+      "tag": "v11.42.1",
+      "url": "https://github.com/ethereum/ethereum-org-website/releases/tag/v11.42.1"
+    },
+    "merge_sha": "8de3c03792d758124707c37cc5e632b732205ce2"
   }
 ]

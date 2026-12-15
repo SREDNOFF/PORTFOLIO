@@ -26,3 +26,4 @@ Selected contributions to external open-source projects. Released changes are a 
 | 9 | [elastic/beats#54934](https://github.com/elastic/beats/pull/54934) — Report single-instance counts | Approved | — |
 | 10 | [PostHog/posthog-js#5829](https://github.com/PostHog/posthog-js/pull/5829) — Use visible survey button text | Released | [posthog-js@1.453.2](https://github.com/PostHog/posthog-js/releases/tag/posthog-js%401.453.2) |
 | 11 | [PostHog/posthog#138308](https://github.com/PostHog/posthog/pull/138308) — Accepted via maintainer PR #139166 | Accepted via maintainer PR | [Maintainer PR](https://github.com/PostHog/posthog/pull/139166) |
+| 12 | [ethereum/ethereum-org-website#19865](https://github.com/ethereum/ethereum-org-website/pull/19865) — Fix stale Swiper touch handlers after teardown | Released | [v11.42.1](https://github.com/ethereum/ethereum-org-website/releases/tag/v11.42.1) |
