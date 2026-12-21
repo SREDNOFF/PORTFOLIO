@@ -24,6 +24,7 @@ Also tracked: **1 approved · 1 integrated by a maintainer.** Released changes a
 - **[PostHog · Cross-SDK correctness](cases/flag-evaluation.md)** — Align local feature-flag evaluation with server behavior across TypeScript, Python, Go, Rust and Kotlin.
 - **[Elastic · Filebeat resilience](cases/filebeat-resilience.md)** — Recover failed identity synchronization with bounded backoff and panic recovery across legacy providers.
 - **[Elastic · Elasticsearch backpressure](cases/esdiag-backpressure.md)** — Retry only rejected bulk items while preserving successful writes and accurate batch accounting.
+- **[ethereum.org · Mobile slider reliability](https://github.com/ethereum/ethereum-org-website/pull/19865)** — Prevent stale Swiper touch handlers after slider teardown.
 
 ## Engineering case index
 
