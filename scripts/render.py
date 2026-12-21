@@ -39,6 +39,7 @@ def render():
     readme = HEADER + f"## Open-source contributions\n\n[![Contribution metrics: public upstream PRs, merges, releases and case studies](assets/evidence.svg)](CONTRIBUTIONS.md)\n\n**{stats['qualifying']} contributions · {stats['merged']} merged directly · {stats['released']} included in releases**\n\nAlso tracked: **{stats['approved']} approved · {stats['credited']} integrated by a maintainer.** Released changes are part of the merged total. [View selected PRs and releases →](CONTRIBUTIONS.md)\n\n## Selected engineering work\n\n"
     active_slugs = {c['slug'] for c in cases if any(r.get('case') == c['slug'] for r in rows)}
     readme += '\n'.join(f"- **[{title}](cases/{slug}.md)** — {outcome}" for slug, title, outcome in HIGHLIGHTS if slug in active_slugs)
+    readme += "\n- **[ethereum.org · Mobile slider reliability](https://github.com/ethereum/ethereum-org-website/pull/19865)** — Prevent stale Swiper touch handlers after slider teardown."
     readme += "\n\n## Engineering case index\n\n| Priority | Case | Stack | PRs |\n|---:|---|---|---:|\n"
     active=set()
     for c in cases:
