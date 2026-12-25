@@ -304,5 +304,15 @@
       "url": "https://github.com/ethereum/ethereum-org-website/releases/tag/v11.42.1"
     },
     "merge_sha": "8de3c03792d758124707c37cc5e632b732205ce2"
+  },
+  {
+    "repo": "StaysUp/agentbus-cockpit",
+    "number": 188,
+    "url": "https://github.com/StaysUp/agentbus-cockpit/pull/188",
+    "summary": "Show failed Codex tool calls in Events and Call details",
+    "rank": 999,
+    "status": "Merged",
+    "release": null,
+    "merge_sha": "7e6215e5e5fb8989bdcbe0daf77ef6a8657c448d"
   }
 ]
